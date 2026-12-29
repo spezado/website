@@ -68,7 +68,8 @@
             freelance work, a company or a non-profit. It runs as an app, in the terminal or on a server, works
             offline and synchronises end-to-end encrypted. Free software, everything included.</p>
           <div class="buttons">
-            <a class="button primary" href="https://github.com/spezado/spezado/blob/main/docs/spec.md">Read the design</a>
+            <a class="button primary" href="#try">Download</a>
+            <a class="button" href="https://spezado.dev/">Documentation</a>
             <a class="button" href="https://github.com/spezado">github.com/spezado</a>
           </div>
         </div>
@@ -98,7 +99,7 @@
         <h2>How it is built</h2>
         <div class="grid">
           <div class="cell"><h3>Events are the truth</h3><p>Bookings are never changed, only reversed. Balances and reports are derived; whatever breaks a rule goes to a review list.</p></div>
-          <div class="cell"><h3>Receipts first</h3><p>Bank statements early, so that receipts are matched to real payments; e-invoices are read before any OCR. The original stays the receipt.</p></div>
+          <div class="cell"><h3>Receipts first</h3><p>Bank statements early, so that receipts are matched to real payments; e-invoices are read as data, other receipts by their text. The original stays the receipt.</p></div>
           <div class="cell"><h3>Law as modules</h3><p>Germany first and complete, including payroll; then Austria, Switzerland and further European countries – as free modules.</p></div>
           <div class="cell"><h3>An open protocol</h3><p>Data follows <a href="https://github.com/librotenado/librotenado">librotenado</a>, an open protocol for accounting data in Europe that anyone can implement.</p></div>
         </div>
@@ -108,13 +109,13 @@
     <section id="state">
       <div class="wrap">
         <h2>Where it stands</h2>
-        <p class="lead">Version 0.2.0 is a preview: a freelancer's year in the terminal, in the web app and in the desktop
-          app, in German and English – on all your devices, end-to-end encrypted. Not for a real tax return yet – the
+        <p class="lead">Version 0.4 is a preview: a year of a freelancer or a small company, in German and English – on all your
+          devices, end-to-end encrypted. Not for a real tax return yet – the
           German mappings are drafts until tax advisers have reviewed them.</p>
         <ol class="steps">
-          <li class="now"><span class="name">0.2 preview</span><span class="what">books for a person with cash basis or double entry, opening balances, bank statements (camt.053, MT940, CSV) matched to bookings, e-invoices read and written as XRechnung or ZUGFeRD, the advance VAT returns with their deadlines, the Anlage EÜR, the HGB statements and the GoBD data transfer – in the terminal, on the command line, in the web app and in the desktop app; synchronised between your devices through a relay, end-to-end encrypted, and shared with people who read or book</span></li>
-          <li><span class="name">Next</span><span class="what">mobile apps, the German filings through ELSTER, the VAT return of the year</span></li>
-          <li><span class="name">Then</span><span class="what">payroll, further countries</span></li>
+          <li class="now"><span class="name">0.4 preview</span><span class="what">books for a person with cash basis or double entry, opening balances, bank statements (camt.053, MT940, CSV) matched to bookings, e-invoices read and written as XRechnung or ZUGFeRD, receipts read by their text, contacts, fixed assets, payroll, the VAT returns with their deadlines, the Anlage EÜR, the HGB statements, the taxes on profit and the GoBD data transfer; synchronised between your devices through a relay, end-to-end encrypted, and shared with people who read or book; or on a server for several people</span></li>
+          <li><span class="name">Next</span><span class="what">mobile apps, a connection to the bank, the German filings through ELSTER</span></li>
+          <li><span class="name">Then</span><span class="what">further countries</span></li>
         </ol>
         <p class="note">What changed is in the <a href="https://github.com/spezado/spezado/blob/main/CHANGELOG.md">changelog</a>, the full plan in the <a href="https://github.com/spezado/spezado/blob/main/docs/spec.md">design</a>.</p>
       </div>
@@ -123,10 +124,23 @@
     <section id="try">
       <div class="wrap">
         <h2>Try it</h2>
-        <p class="lead">spezado runs on your own device – nothing leaves it unencrypted. Download it for Linux, macOS or
-          Windows from the <a href="https://github.com/spezado/spezado/releases">releases</a>, unpack it and
-          run <code>spezado tui</code> or <code>spezado serve</code> – or build it yourself with
-          <a href="https://rustup.rs">Rust</a>; the right toolchain is picked up from the repository.</p>
+        <p class="lead">spezado runs on your own device – nothing leaves it unencrypted. For macOS, Windows and Linux:</p>
+        <div class="grid two">
+          <div class="cell">
+            <h3>The desktop app</h3>
+            <p>On its first start it installs spezado by itself and puts it in the menu bar, no terminal needed. A preview, not
+              signed yet: macOS and Windows ask before they open it.</p>
+            <p style="margin-top:16px"><a class="button primary" href="https://github.com/spezado/apps/releases">Download the app</a></p>
+          </div>
+          <div class="cell">
+            <h3>The program</h3>
+            <p>Unpack it and run <code>spezado tui</code> for the terminal or <code>spezado serve</code> for the web app.
+              <a href="https://spezado.dev/getting-started.html">Getting started</a></p>
+            <p style="margin-top:16px"><a class="button" href="https://github.com/spezado/spezado/releases">Download spezado</a></p>
+          </div>
+        </div>
+        <p style="margin:24px 0 16px">Or build it yourself with <a href="https://rustup.rs">Rust</a>; the right toolchain is picked up from the
+          repository.</p>
         <div class="grid two">
           <div class="cell">
             <h3>In the terminal</h3>
@@ -143,9 +157,6 @@ cargo run --release -- serve</code></pre>
             <p>The web app needs <a href="https://nodejs.org">Node.js</a> and <a href="https://pnpm.io">pnpm</a> to be built. Open the address <code>serve</code> shows: it pairs this browser.</p>
           </div>
         </div>
-        <p class="note">Or simply use the desktop app for macOS, Windows and Linux: download it from the
-          <a href="https://github.com/spezado/apps/releases">releases of spezado/apps</a> – on its first start it installs
-          spezado by itself and puts it in the menu bar, no terminal needed.</p>
         <p class="note">Your books are kept in spezado's folder in your data directory, or wherever <code>--dir</code> or <code>SPEZADO_DIR</code> say.</p>
       </div>
     </section>
